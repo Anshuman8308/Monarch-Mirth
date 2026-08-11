@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Brief {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  companyName    String
+  industry       String
+  productType    String
+  targetAudience String
+  competitors    String?
+  budget         String?
+  timeline       String?
+  deliverables   String?
+  constraints    String?
+  extraNotes     String?
+
+  aiOutput Json?
+  status   BriefStatus @default(PENDING)
+  errorMsg String?
+
+  @@index([industry])
+  @@index([createdAt])
+}
+
+enum BriefStatus {
+  PENDING
+  GENERATING
+  COMPLETED
+  FAILED
+}
